@@ -56,16 +56,14 @@
             <input type="text" id="title" placeholder="Judul Puisi..." required>
             <textarea id="content" rows="5" placeholder="Tuliskan isi hatimu di sini..." required></textarea>
             
-            <div class="visibility-selector">
+         <div class="visibility-selector">
                 <button type="button" id="opt-public" class="vis-btn active" onclick="setVisibility('public')">
                     🌐 Publik
-                    <small>Semua pengguna bisa baca</small>
                 </button>
                 <button type="button" id="opt-private" class="vis-btn" onclick="setVisibility('private')">
                     🔒 Privat
-                    <small>Hanya kamu & Admin</small>
                 </button>
-            </div>
+              </div>
             
            <button type="button" id="btn-kirim" class="btn-submit" onclick="addPoem()">Kirim Puisi</button>
       </section>
