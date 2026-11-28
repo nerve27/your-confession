@@ -79,6 +79,23 @@
                 <button type="button" id="filter-private" class="filter-btn" onclick="setAdminFilter('private')">🔒 Privat</button>
             </div>
         </section>
+        
+                <!-- Bagian Kumpulan Puisi -->
+        <section class="card">
+            <h3>Kumpulan Puisi</h3>
+            
+            <!-- Tombol Filter Khusus User -->
+            <div id="user-filters" style="display: none; margin-bottom: 15px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" onclick="filterMyPoems('all')" class="filter-btn active" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background:#333; color:#fff; cursor:pointer;">Semua Milikku</button>
+                <button type="button" onclick="filterMyPoems('public')" class="filter-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background:#1a1a1a; color:#fff; cursor:pointer;">🌐 Publikku</button>
+                <button type="button" onclick="filterMyPoems('private')" class="filter-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background:#1a1a1a; color:#fff; cursor:pointer;">🔒 Privatku</button>
+            </div>
+
+            <div id="poem-list">
+                <!-- Daftar puisi akan muncul di sini -->
+            </div>
+        </section>
+        
 
         <!-- Daftar Puisi -->
         <main>
