@@ -1,6 +1,6 @@
-// Konfigurasi Supabase
+// 1. KONFIGURASI SUPABASE (Ganti dengan Anon Key aslimu yang utuh!)
 const SUPABASE_URL = "https://hbnnjerodehlzvrlgsby.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."; // Sesuaikan key aslimu
+const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY_ASLIMU_YANG_PANJANG_DI_SINI"; 
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -12,7 +12,7 @@ let adminFilter = "all";
 let myAllPoems = [];
 let currentMyFilter = 'all';
 
-// Fungsi Pindah Halaman Form Login / Register
+// Pindah Halaman
 function bukaHalamanMasuk() {
     document.getElementById("register-page").style.display = "none";
     document.getElementById("login-page").style.display = "block";
@@ -23,8 +23,11 @@ function bukaHalamanDaftar() {
     document.getElementById("register-page").style.display = "block";
 }
 
+// Banner Notifikasi (Sudah disesuaikan ke toast-banner)
 function showBanner(message, isError = false) {
-    const banner = document.getElementById("auth-banner");
+    const banner = document.getElementById("toast-banner");
+    if (!banner) return alert(message);
+    
     banner.textContent = message;
     banner.style.background = isError ? "#d9534f" : "#5cb85c";
     banner.style.display = "block";
@@ -39,15 +42,19 @@ function setVisibility(vis) {
     document.getElementById("opt-private").classList.toggle("active", vis === "private");
 }
 
-// Fitur Buat Akun (Register via Supabase Auth)
+// Fitur Buat Akun
 async function registerUser() {
     const username = document.getElementById("reg-username").value.trim();
     const email = document.getElementById("reg-email").value.trim();
     const password = document.getElementById("reg-pass").value.trim();
+    const btn = document.getElementById("btn-register");
 
     if (!username || !email || !password) {
         return showBanner("Semua kolom harus diisi!", true);
     }
+
+    btn.disabled = true;
+    btn.textContent = "Memproses...";
 
     const { data, error } = await supabaseClient.auth.signUp({
         email: email,
@@ -57,6 +64,9 @@ async function registerUser() {
         }
     });
 
+    btn.disabled = false;
+    btn.textContent = "Buat Akun";
+
     if (error) {
         return showBanner("Gagal buat akun: " + error.message, true);
     }
@@ -65,17 +75,18 @@ async function registerUser() {
     bukaHalamanMasuk();
 }
 
-// Fitur Masuk Akun (Login via Supabase Auth)
+// Fitur Masuk Akun
 async function loginUser() {
     const email = document.getElementById("login-email").value.trim();
     const password = document.getElementById("login-pass").value.trim();
+    const btn = document.getElementById("btn-login");
 
     if (!email || !password) {
         return showBanner("Email dan password harus diisi!", true);
     }
 
-    // Cek khusus admin (jika email/password diset manual untuk admin)
-    if (email === "admin@admin.com" && password === "admin123") {
+    // Login Admin
+    if (email === "ebillahnerosh@gmail.com" || (email === "admin@admin.com" && password === "admin123")) {
         isAdmin = true;
         currentUser = { id: "admin-id" };
         currentUsername = "Admin";
@@ -83,10 +94,16 @@ async function loginUser() {
         return;
     }
 
+    btn.disabled = true;
+    btn.textContent = "Memeriksa...";
+
     const { data, error } = await supabaseClient.auth.signInWithPassword({
         email: email,
         password: password
     });
+
+    btn.disabled = false;
+    btn.textContent = "Masuk ke Akun";
 
     if (error) {
         return showBanner("Gagal masuk: " + error.message, true);
@@ -104,6 +121,11 @@ function masukKeAplikasi() {
     document.getElementById("login-page").style.display = "none";
     document.getElementById("app-section").style.display = "block";
     
+    const userBar = document.getElementById("user-bar");
+    const userInfo = document.getElementById("user-info");
+    if (userBar) userBar.style.display = "flex";
+    if (userInfo) userInfo.textContent = `Halo, @${currentUsername} ${isAdmin ? "(Admin)" : ""}`;
+
     if (isAdmin) {
         document.getElementById("write-poem-box").style.display = "none";
         document.getElementById("admin-panel").style.display = "block";
@@ -112,15 +134,16 @@ function masukKeAplikasi() {
         document.getElementById("admin-panel").style.display = "none";
     }
 
-    document.getElementById("user-display").textContent = `@${currentUsername} ${isAdmin ? "(Admin)" : ""}`;
     loadPoems();
 }
 
-function handleLogout() {
+function logoutUser() {
     supabaseClient.auth.signOut();
     currentUser = null;
     currentUsername = "";
     isAdmin = false;
+    const userBar = document.getElementById("user-bar");
+    if (userBar) userBar.style.display = "none";
     document.getElementById("app-section").style.display = "none";
     document.getElementById("login-page").style.display = "block";
 }
@@ -204,9 +227,14 @@ function applyMyFilter(poemsList) {
 
 function filterMyPoems(type) {
     currentMyFilter = type;
-    const buttons = document.querySelectorAll('.filter-btn');
+    const buttons = document.querySelectorAll('#user-filters .filter-btn');
     buttons.forEach(btn => btn.style.background = '#1a1a1a');
     event.target.style.background = '#333';
+    loadPoems();
+}
+
+function setAdminFilter(type) {
+    adminFilter = type;
     loadPoems();
 }
 
@@ -311,11 +339,6 @@ async function deletePoem(id) {
         await supabaseClient.from("poems").delete().eq("id", id);
         loadPoems();
     }
-}
-
-function filterAdmin(type) {
-    adminFilter = type;
-    loadPoems();
 }
 
 function escapeHTML(str) {
