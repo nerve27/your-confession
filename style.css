@@ -1,0 +1,284 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* Tampilan Notifikasi Akun Sudah Dibuat */
+.toast-banner {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1e3a2f;
+    color: #a8f0c6;
+    border: 1.5px solid #4caf50;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    text-align: center;
+    animation: slideDown 0.35s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+header h1 {
+    margin: 0;
+    color: #f5d0c5;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 0.9rem;
+    color: #aaa;
+    font-style: italic;
+}
+
+#user-bar {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+#user-info {
+    background: #262626;
+    padding: 5px 14px;
+    border-radius: 20px;
+    color: #f5d0c5;
+    font-size: 0.85rem;
+}
+
+.btn-logout {
+    background-color: #cf6679;
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+}
+
+.card {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    background: #141414;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.auth-tab {
+    flex: 1;
+    background: transparent;
+    color: #888;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.auth-tab.active {
+    background: #d48c70;
+    color: #121212;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: #262626;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #d48c70;
+}
+
+.visibility-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.vis-btn {
+    flex: 1;
+    background-color: #262626;
+    color: #999;
+    border: 1.5px solid #383838;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.vis-btn small {
+    font-size: 0.7rem;
+    font-weight: normal;
+}
+
+.vis-btn.active {
+    background-color: #2d221e;
+    color: #f5d0c5;
+    border-color: #d48c70;
+}
+
+#opt-private.active {
+    background-color: #1d2630;
+    color: #a3c8f0;
+    border-color: #70a1d4;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+.admin-panel-top {
+    margin-bottom: 12px;
+    color: #f5d0c5;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    background-color: #141414;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.filter-btn {
+    flex: 1;
+    background-color: transparent;
+    color: #888;
+    padding: 8px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+}
+
+.filter-btn.active {
+    background-color: #d48c70;
+    color: #121212;
+}
+
+button {
+    background-color: #d48c70;
+    color: #121212;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.poem-card {
+    background-color: #1e1e1e;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 4px solid #d48c70;
+}
+
+.poem-card.private {
+    border-left-color: #70a1d4;
+}
+
+.poem-card.pinned {
+    border: 1px solid #f5d0c5;
+    border-left: 5px solid #f5d0c5;
+    background-color: #25201e;
+}
+
+.poem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.poem-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f5d0c5;
+    margin: 0;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #2c2c2c;
+}
+
+.poem-author {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.poem-body {
+    white-space: pre-line;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.btn-pin {
+    background-color: #4a6fa5;
+    color: white;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+}
+
+.btn-delete {
+    background-color: #cf6679;
+    color: white;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+}

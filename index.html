@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Confession</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NOTIFIKASI BANNER BERHASIL DAFTAR -->
+    <div id="toast-banner" class="toast-banner" style="display: none;">
+        Akun Anda sudah dibuat ✅
+    </div>
+
+    <header>
+        <h1>Your Confession</h1>
+        <p>Ruang untuk segala rasa yang tak terucap.</p>
+        <div id="user-bar" style="display: none;">
+            <span id="user-info">Halo, @username</span>
+            <button class="btn-logout" onclick="logoutUser()">Keluar</button>
+        </div>
+    </header>
+
+    <!-- HALAMAN 1: REGISTRASI / BUAT AKUN (Tampilan Awal) -->
+    <section id="register-page" class="card">
+        <h3 style="margin-top: 0; color: #f5d0c5; text-align: center;">Buat Akun Baru</h3>
+        <input type="text" id="reg-username" placeholder="Buat Username unik (tanpa spasi)..." required>
+        <input type="email" id="reg-email" placeholder="Alamat Email aktif..." required>
+        <input type="password" id="reg-pass" placeholder="Buat Password (minimal 6 karakter)..." required>
+        <button id="btn-register" class="btn-submit" onclick="registerUser()">Buat Akun</button>
+
+        <p style="text-align: center; font-size: 0.85rem; color: #aaa; margin-top: 14px; margin-bottom: 0;">
+            Sudah punya akun? <a href="#" onclick="bukaHalamanMasuk(); return false;" style="color: #d48c70; font-weight: bold;">Masuk Akun</a>
+        </p>
+    </section>
+
+    <!-- HALAMAN 2: MASUK AKUN (Muncul setelah Buat Akun berhasil) -->
+    <section id="login-page" class="card" style="display: none;">
+        <h3 style="margin-top: 0; color: #f5d0c5; text-align: center;">Masuk Akun</h3>
+        <input type="email" id="login-email" placeholder="Alamat Email..." required>
+        <input type="password" id="login-pass" placeholder="Password..." required>
+        <button id="btn-login" class="btn-submit" onclick="loginUser()">Masuk ke Akun</button>
+
+        <p style="text-align: center; font-size: 0.85rem; color: #aaa; margin-top: 14px; margin-bottom: 0;">
+            Belum punya akun? <a href="#" onclick="bukaHalamanDaftar(); return false;" style="color: #d48c70; font-weight: bold;">Buat Akun</a>
+        </p>
+    </section>
+
+    <!-- HALAMAN 3: AREA UTAMA PEMBUAT PUISI (Muncul setelah Masuk Akun) -->
+    <div id="app-section" style="display: none;">
+        
+        <!-- Form Tulis Puisi (Khusus User Biasa) -->
+        <section id="write-poem-box" class="card">
+            <h3>Tulis Pengakuan / Puisimu</h3>
+            <input type="text" id="title" placeholder="Judul Puisi..." required>
+            <textarea id="content" rows="5" placeholder="Tuliskan isi hatimu di sini..." required></textarea>
+            
+            <div class="visibility-selector">
+                <button type="button" id="opt-public" class="vis-btn active" onclick="setVisibility('public')">
+                    🌐 Publik
+                    <small>Semua pengguna bisa baca</small>
+                </button>
+                <button type="button" id="opt-private" class="vis-btn" onclick="setVisibility('private')">
+                    🔒 Privat
+                    <small>Hanya kamu & Admin</small>
+                </button>
+            </div>
+
+            <button class="btn-submit" onclick="addPoem()">Kirim Puisi</button>
+        </section>
+
+        <!-- Panel Khusus Admin -->
+        <section id="admin-panel" class="card" style="display: none;">
+            <div class="admin-panel-top">
+                <span id="admin-stats">Mode Admin • Total Puisi: 0</span>
+            </div>
+            <div class="filter-tabs">
+                <button type="button" id="filter-all" class="filter-btn active" onclick="setAdminFilter('all')">Semua</button>
+                <button type="button" id="filter-public" class="filter-btn" onclick="setAdminFilter('public')">🌐 Publik</button>
+                <button type="button" id="filter-private" class="filter-btn" onclick="setAdminFilter('private')">🔒 Privat</button>
+            </div>
+        </section>
+
+        <!-- Daftar Puisi -->
+        <main>
+            <h2>Kumpulan Puisi</h2>
+            <div id="poem-list"></div>
+        </main>
+    </div>
+
+    <!-- Library Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
