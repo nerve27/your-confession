@@ -1,6 +1,6 @@
 // 1. KONFIGURASI SUPABASE (Ganti dengan Anon Key aslimu yang utuh!)
 const SUPABASE_URL = "https://hbnnjerodehlzvrlgsby.supabase.co";
-const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY_ASLIMU_YANG_PANJANG_DI_SINI"; 
+const SUPABASE_ANON_KEY = "sb_publishable_gJuWVFgosxN8HSl-AZGfAQ_zdbxF6yC"; 
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
