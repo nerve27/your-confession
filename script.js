@@ -292,6 +292,7 @@ function renderPoems(poems) {
 
         const visBadge = poem.visibility === "private" ? "🔒 Privat" : "🌐 Publik";
         const pinBadge = poem.pinned ? "📌 Disematkan • " : "";
+        const isOwner = currentUser && poem.author_id === currentUser.id;
 
         card.innerHTML = `
             <div class="poem-header">
@@ -300,6 +301,25 @@ function renderPoems(poems) {
             </div>
             <div class="poem-author">Oleh @${escapeHTML(poem.author_username)}</div>
             <div class="poem-body">${escapeHTML(poem.content)}</div>
+
+            ${isOwner && !isAdmin ? `
+                <div class="user-actions" style="margin-top: 12px;">
+                    <button type="button" class="btn-edit" onclick="toggleEditForm(${poem.id})" style="background:#333; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.85rem;">✏️ Edit Puisi</button>
+                </div>
+                <div id="edit-box-${poem.id}" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #333;">
+                    <input type="text" id="edit-title-${poem.id}" value="${escapeHTML(poem.title)}" placeholder="Judul baru..." style="width:100%; margin-bottom:8px; padding:8px; border-radius:6px; border:1px solid #444; background:#1a1a1a; color:#fff;">
+                    <textarea id="edit-content-${poem.id}" rows="4" placeholder="Isi puisi baru..." style="width:100%; margin-bottom:8px; padding:8px; border-radius:6px; border:1px solid #444; background:#1a1a1a; color:#fff;">${escapeHTML(poem.content)}</textarea>
+                    <select id="edit-vis-${poem.id}" style="width:100%; margin-bottom:10px; padding:8px; border-radius:6px; border:1px solid #444; background:#1a1a1a; color:#fff;">
+                        <option value="public" ${poem.visibility === "public" ? "selected" : ""}>🌐 Publik</option>
+                        <option value="private" ${poem.visibility === "private" ? "selected" : ""}>🔒 Privat</option>
+                    </select>
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" onclick="saveEditPoem(${poem.id})" style="background:#d49a6a; color:#111; font-weight:bold; border:none; padding:7px 14px; border-radius:6px; cursor:pointer;">Simpan</button>
+                        <button type="button" onclick="toggleEditForm(${poem.id})" style="background:#444; color:#fff; border:none; padding:7px 14px; border-radius:6px; cursor:pointer;">Batal</button>
+                    </div>
+                </div>
+            ` : ""}
+
             ${isAdmin ? `
                 <div class="admin-actions">
                     <button class="btn-pin" onclick="togglePin(${poem.id}, ${poem.pinned})">
@@ -309,9 +329,45 @@ function renderPoems(poems) {
                 </div>
             ` : ""}
         `;
+
         list.appendChild(card);
     });
 }
+
+// Buka / Tutup Form Edit Puisi
+function toggleEditForm(id) {
+    const box = document.getElementById(`edit-box-${id}`);
+    box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+
+// Simpan Perubahan Judul, Isi, dan Status Publik/Privat
+async function saveEditPoem(id) {
+    const newTitle = document.getElementById(`edit-title-${id}`).value.trim();
+    const newContent = document.getElementById(`edit-content-${id}`).value.trim();
+    const newVis = document.getElementById(`edit-vis-${id}`).value;
+
+    if (!newTitle || !newContent) {
+        return showBanner("Judul dan isi puisi tidak boleh kosong!", true);
+    }
+
+    const { error } = await supabaseClient
+        .from("poems")
+        .update({
+            title: newTitle,
+            content: newContent,
+            visibility: newVis
+        })
+        .eq("id", id)
+        .eq("author_id", currentUser.id);
+
+    if (error) {
+        return showBanner("Gagal mengedit puisi: " + error.message, true);
+    }
+
+    showBanner("Puisi berhasil diperbarui ✅", false);
+    loadPoems();
+}
+
 
 // Pin / Hapus Puisi (Admin)
 async function togglePin(id, currentStatus) {
