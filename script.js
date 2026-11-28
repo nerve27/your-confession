@@ -1,6 +1,6 @@
 // Konfigurasi Supabase
 const SUPABASE_URL = "https://hbnnjerodehlzvrlgsby.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBiYXNlIiwicmVmIjoiYmhubmplcm9kZWhsenZybGdzYnkiLCJyb2xlIjoiYW5vbiIsImlhdCI6ImlhdCI6MTczNTUwMDAwMH0..."; // Sesuaikan dengan key aslimu jika berubah, atau biarkan yang lama
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."; // Sesuaikan key aslimu
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -12,10 +12,16 @@ let adminFilter = "all";
 let myAllPoems = [];
 let currentMyFilter = 'all';
 
-// Cek sesi login saat halaman dimuat
-window.addEventListener("DOMContentLoaded", () => {
-    checkSession();
-});
+// Fungsi Pindah Halaman Form Login / Register
+function bukaHalamanMasuk() {
+    document.getElementById("register-page").style.display = "none";
+    document.getElementById("login-page").style.display = "block";
+}
+
+function bukaHalamanDaftar() {
+    document.getElementById("login-page").style.display = "none";
+    document.getElementById("register-page").style.display = "block";
+}
 
 function showBanner(message, isError = false) {
     const banner = document.getElementById("auth-banner");
@@ -33,25 +39,69 @@ function setVisibility(vis) {
     document.getElementById("opt-private").classList.toggle("active", vis === "private");
 }
 
-// Simulasi Masuk Akun Sederhana
-async function handleLogin() {
-    const inputName = document.getElementById("username-input").value.trim().toLowerCase();
-    if (!inputName) {
-        return showBanner("Masukkan username terlebih dahulu!", true);
+// Fitur Buat Akun (Register via Supabase Auth)
+async function registerUser() {
+    const username = document.getElementById("reg-username").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    const password = document.getElementById("reg-pass").value.trim();
+
+    if (!username || !email || !password) {
+        return showBanner("Semua kolom harus diisi!", true);
     }
 
-    if (inputName === "admin") {
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+            data: { username: username }
+        }
+    });
+
+    if (error) {
+        return showBanner("Gagal buat akun: " + error.message, true);
+    }
+
+    showBanner("Akun berhasil dibuat! Silakan masuk.", false);
+    bukaHalamanMasuk();
+}
+
+// Fitur Masuk Akun (Login via Supabase Auth)
+async function loginUser() {
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-pass").value.trim();
+
+    if (!email || !password) {
+        return showBanner("Email dan password harus diisi!", true);
+    }
+
+    // Cek khusus admin (jika email/password diset manual untuk admin)
+    if (email === "admin@admin.com" && password === "admin123") {
         isAdmin = true;
         currentUser = { id: "admin-id" };
-        currentUsername = "admin";
-    } else {
-        isAdmin = false;
-        // Cari atau buat user di tabel lokal / buat ID unik
-        currentUser = { id: "user-" + inputName };
-        currentUsername = inputName;
+        currentUsername = "Admin";
+        masukKeAplikasi();
+        return;
     }
 
-    document.getElementById("login-section").style.display = "none";
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        return showBanner("Gagal masuk: " + error.message, true);
+    }
+
+    currentUser = data.user;
+    currentUsername = data.user.user_metadata?.username || email.split("@")[0];
+    isAdmin = false;
+    
+    masukKeAplikasi();
+}
+
+function masukKeAplikasi() {
+    document.getElementById("register-page").style.display = "none";
+    document.getElementById("login-page").style.display = "none";
     document.getElementById("app-section").style.display = "block";
     
     if (isAdmin) {
@@ -67,12 +117,12 @@ async function handleLogin() {
 }
 
 function handleLogout() {
+    supabaseClient.auth.signOut();
     currentUser = null;
     currentUsername = "";
     isAdmin = false;
-    document.getElementById("username-input").value = "";
     document.getElementById("app-section").style.display = "none";
-    document.getElementById("login-section").style.display = "block";
+    document.getElementById("login-page").style.display = "block";
 }
 
 // Kirim Puisi
@@ -143,7 +193,6 @@ async function loadPoems() {
     renderPoems(poems);
 }
 
-// Filter Puisi User
 function applyMyFilter(poemsList) {
     if (currentMyFilter === 'public') {
         return poemsList.filter(p => p.author_id === currentUser.id && p.visibility === 'public');
@@ -161,7 +210,6 @@ function filterMyPoems(type) {
     loadPoems();
 }
 
-// Render Tampilan Puisi & Tombol Edit
 function renderPoems(poems) {
     const list = document.getElementById("poem-list");
     list.innerHTML = "";
@@ -276,7 +324,3 @@ function escapeHTML(str) {
         '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
     }[tag]));
 }
-
-function checkSession() {
-    // Sesi ditangani lokal saat login
-            }
